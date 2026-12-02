@@ -5,8 +5,17 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
-const publicFiles = new Set(['index.html', 'style.css', 'app.js', 'game.js', 'game-core.js', 'favicon.svg', 'docs/verification.html', 'docs/verification.js']);
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml' };
+const publicFiles = new Set([
+  'index.html', 'style.css', 'app.js', 'game.js', 'game-core.js', 'favicon.svg',
+  'manifest.webmanifest', 'pwa.js', 'sw.js',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
+  'docs/verification.html', 'docs/verification.js', 'docs/qr-installation.png',
+]);
+const types = {
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8', '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.svg': 'image/svg+xml', '.png': 'image/png',
+};
 const port = Number(process.env.PORT || 4173);
 http.createServer(async (req, res) => {
   let file;

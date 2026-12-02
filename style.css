@@ -4,3 +4,20 @@
 @media(max-width:760px){.topbar{height:76px;padding:0 24px}.top-note{display:none}.text-button{margin-left:auto;font-size:12px}.brand{font-size:21px}main{padding:0 24px}.intro{padding-top:35px}.game-layout{gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.board{padding:20px 15px 0}.card-heading{align-items:flex-start;flex-direction:column}.badge{font-size:9px;padding:5px 8px}.composer{padding:20px 16px}.guide{padding:20px 16px}.history-row{grid-template-columns:20px minmax(0,1fr) 58px;padding:7px 5px}.row-score{gap:7px}.row-pegs{gap:3px}.row-pegs .peg{width:23px;height:23px;font-size:10px}.row-pegs .empty{width:19px;height:19px}.guess-slots{gap:6px}.slot .peg{width:29px;height:29px}.palette{grid-template-columns:repeat(3,1fr);gap:8px}.color-choice{font-size:10px}.color-choice .peg{width:36px;height:36px}.turn-heading{flex-wrap:wrap}.palette-heading{flex-wrap:wrap}.secret-pegs{gap:10px}.hidden-peg{width:34px;height:34px}.board-bottom{margin-left:-15px;margin-right:-15px}.board-labels{font-size:8px;letter-spacing:.7px}.board h2{font-size:21px}.primary-button{padding:14px 10px;font-size:11px}}
 @media(max-width:580px){.topbar{padding:0 20px;height:72px;gap:8px}.brand{font-size:20px}.brand-icon{margin-right:8px}.text-button{font-size:11px;padding:8px 0 8px 8px}.text-button span{margin-left:3px}main{padding:0 18px;max-width:460px}.intro{padding:32px 2px 25px}h1{letter-spacing:-1.8px;font-size:41px}.intro>p:last-child{font-size:12px}.game-layout{display:flex;flex-direction:column;gap:20px}.board,.side-panel{width:100%}.side-panel{display:contents}.composer{order:0;width:100%;padding:23px}.board{order:1;padding:23px 20px 0}.guide{order:2;width:100%;padding:23px}.card-heading{flex-direction:row;align-items:center}.badge{padding:7px 10px;font-size:10px}.guess-slots{gap:12px;margin:22px 0}.slot{height:76px}.slot .peg{width:34px;height:34px}.palette{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin-top:12px;margin-bottom:18px}.color-choice{font-size:9px;min-height:59px}.color-choice .peg{width:34px;height:34px}.turn-heading{flex-wrap:nowrap}.turn-heading .eyebrow{font-size:10px}.primary-button{padding:16px;font-size:12px}.feedback{min-height:32px;margin-bottom:12px}.new-game{min-height:44px}.history-row{grid-template-columns:29px minmax(0,1fr) 78px;min-height:44px;padding:8px}.row-pegs .peg{width:27px;height:27px;font-size:11px}.row-pegs .empty{width:23px;height:23px}.row-score{gap:13px}.board-labels{font-size:9px;letter-spacing:1px}.secret-pegs{gap:15px}.hidden-peg{width:39px;height:39px}.board-bottom{margin-left:-20px;margin-right:-20px}.palette-heading{font-size:8px}.guide h2{font-size:18px}.legend-line strong{font-size:12px}.legend-line p,.guide-note{font-size:11px}footer{gap:15px;line-height:1.6;font-size:9px}footer span:first-child{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.install-link {
+  margin: -6px 0 18px;
+  padding: 10px 14px;
+  border: 1px solid #a6b59d;
+  border-radius: 9px;
+  background: #edf1e7;
+  color: #273e31;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.install-link:hover { background: #e2eadd; }
+#install h2 { margin: 0; }
+#install .dialog-heading { gap: 12px; margin-bottom: 12px; }
+#install-native[hidden] { display: none; }
+.install-steps { margin: 16px 0 0; padding-left: 18px; }

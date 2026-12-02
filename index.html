@@ -7,9 +7,13 @@
     <meta name="description" content="Quatre couleurs à découvrir, dix essais pour percer le code. Un jeu de déduction gratuit, sur ordinateur et mobile.">
     <title>Code Couleurs — À vous de décoder</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Code Couleurs">
     <link rel="stylesheet" href="./style.css">
     <script defer src="./game-core.js"></script>
     <script defer src="./app.js"></script>
+    <script defer src="./pwa.js"></script>
   </head>
   <body>
     <header class="topbar">
@@ -24,6 +28,8 @@
         <h1 id="page-title">À vous de <em>décoder.</em></h1>
         <p>Quatre couleurs cachées. Dix essais pour les découvrir.<br>Observez les indices, affinez votre intuition.</p>
       </section>
+
+      <button type="button" class="install-link" id="install-open" aria-haspopup="dialog" hidden>Installer l’application</button>
 
       <div class="game-layout">
         <section class="board card" aria-labelledby="board-title">
@@ -54,6 +60,18 @@
     </main>
 
     <dialog id="rules" aria-labelledby="rules-title"><div class="dialog-heading"><p class="eyebrow">LES RÈGLES DU JEU</p><button id="rules-close" class="close-button" aria-label="Fermer les règles">×</button></div><h2 id="rules-title">Un code. À vous de le trouver.</h2><ol><li>Découvrez les quatre couleurs du code, dans le bon ordre. Une couleur peut se répéter.</li><li>Choisissez une position, puis une couleur parmi les six proposées. Vous pouvez tout modifier avant de valider.</li><li>Après chaque proposition, consultez les deux nombres : couleurs bien placées et couleurs présentes mais mal placées. Chaque occurrence compte une seule fois.</li><li>Vous avez dix essais. Quatre couleurs bien placées donnent la victoire, même au dernier essai.</li><li>Une proposition incomplète ou non autorisée ne consomme aucun essai. Après la fin, lancez une nouvelle partie pour rejouer.</li></ol><p class="keyboard-note">Au clavier : Tab pour naviguer, Entrée ou Espace pour choisir. Échap ferme cette fenêtre.</p></dialog>
+    <dialog id="install" aria-labelledby="install-title">
+      <div class="dialog-heading">
+        <h2 id="install-title">Installer Code Couleurs</h2>
+        <button type="button" id="install-close" class="close-button" aria-label="Fermer le guide d’installation" autofocus>×</button>
+      </div>
+      <button type="button" id="install-native" class="primary-button" hidden>Installer maintenant</button>
+      <ul class="install-steps">
+        <li><strong>iPhone ou iPad</strong> — Dans Safari, touchez <b>Partager</b> puis <b>Sur l’écran d’accueil</b>. Activez <b>Ouvrir comme app web</b> si l’option apparaît, puis touchez <b>Ajouter</b>.</li>
+        <li><strong>Android</strong> — Dans Chrome, ouvrez le menu <b>⋮</b>, choisissez <b>Ajouter à l’écran d’accueil</b>, puis <b>Installer</b>.</li>
+        <li><strong>Ordinateur</strong> — Dans Chrome ou Edge, utilisez l’icône <b>Installer</b> de la barre d’adresse ou l’option d’installation du menu. Sur Mac avec Safari, choisissez <b>Fichier → Ajouter au Dock</b>.</li>
+      </ul>
+    </dialog>
     <noscript>Activez JavaScript dans votre navigateur pour jouer à Code Couleurs.</noscript>
   </body>
 </html>

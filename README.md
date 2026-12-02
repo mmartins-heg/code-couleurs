@@ -35,6 +35,18 @@ Ouvrir [http://localhost:4173](http://localhost:4173), puis au besoin [la page d
 
 Pour publier ou reprendre la configuration GitHub Pages : dans **Settings → Pages**, sélectionner **Deploy from a branch**, la branche `main` et **/(root)**, puis enregistrer. Il n’y a aucune compilation. Les chemins relatifs et `.nojekyll` permettent l’hébergement sous `/code-couleurs/`. Voir la [documentation officielle GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
+## Installer Code Couleurs
+
+Le jeu peut être installé sous le nom **Code Couleurs**, avec son icône à quatre pastilles. Sur un smartphone, scannez le QR code avec l’appareil photo. Il ouvre le jeu publié et affiche le guide d’installation. Vous pouvez aussi ouvrir le guide depuis **Installer l’application** sous le titre du jeu. [Ouvrir le guide d’installation](https://mmartins-heg.github.io/code-couleurs/?installer=1)
+
+<img src="docs/qr-installation.png" alt="QR code vers le guide d’installation de Code Couleurs" width="200" height="200">
+
+- **iPhone ou iPad** — Dans Safari, ouvrez **Partager**, puis **Sur l’écran d’accueil**. Activez **Ouvrir comme app web** si l’option apparaît, puis touchez **Ajouter**.
+- **Android** — Dans Chrome, ouvrez le menu **⋮**, puis **Ajouter à l’écran d’accueil** et **Installer**.
+- **Ordinateur** — Dans Chrome ou Edge, utilisez l’icône ou le menu **Installer**. Sur Mac, Safari propose **Fichier → Ajouter au Dock**.
+
+Après un premier chargement en ligne, le jeu peut démarrer hors connexion. La partie reste en mémoire pendant que l’application est ouverte. L’installation se fait depuis une adresse HTTPS ou, pour les essais en local, depuis le serveur Node.js.
+
 ## Exemple d’utilisation
 
 - Entrée ou action : avec le secret d’exemple `rouge, rouge, bleu, vert`, proposer `rouge, bleu, rouge, rouge`.
