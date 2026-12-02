@@ -98,6 +98,20 @@
       equal(api.getState(), state);
       screen(state);
     });
+    await check('Accord des indices dans l’historique et le message de résultat', async () => {
+      await api.startGame({ secret: ['rouge', 'bleu', 'vert', 'jaune'] });
+      const scores = [
+        [['rouge', 'vert', 'bleu', 'orange'], '1 bien placée, 2 mal placées'],
+        [['rouge', 'bleu', 'jaune', 'orange'], '2 bien placées, 1 mal placée'],
+        [['violet', 'violet', 'violet', 'violet'], '0 bien placée, 0 mal placée'],
+      ];
+      for (const [guess, label] of scores) {
+        await api.submitGuess(guess);
+        const rows = doc().querySelectorAll('#history .filled .row-score');
+        equal(rows[rows.length - 1].getAttribute('aria-label'), label, 'Libellé accessible de la dernière ligne');
+        equal(doc().getElementById('feedback').textContent, `${label}. À vous de continuer !`, 'Message affiché');
+      }
+    });
     await check('Refus de saisie, priorités et effacement de lastError', async () => {
       await api.startGame({ secret: red });
       const before = data(api.getState());

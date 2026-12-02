@@ -59,6 +59,10 @@ for (const color of PALETTE) {
   $('palette').append(button);
 }
 
+function formatScore({ wellPlaced, misplaced }) {
+  return `${wellPlaced} bien placée${wellPlaced > 1 ? 's' : ''}, ${misplaced} mal placée${misplaced > 1 ? 's' : ''}`;
+}
+
 function render() {
   const state = game.getState();
   const ended = state.status === 'won' || state.status === 'lost';
@@ -78,7 +82,7 @@ function render() {
     const score = document.createElement('div');
     score.className = 'row-score';
     if (entry) {
-      score.setAttribute('aria-label', `${entry.result.wellPlaced} bien placées, ${entry.result.misplaced} mal placées`);
+      score.setAttribute('aria-label', formatScore(entry.result));
       for (const [value, type] of [[entry.result.wellPlaced, 'exact'], [entry.result.misplaced, 'partial']]) {
         const group = document.createElement('span');
         group.className = 'score-group';
@@ -137,8 +141,7 @@ async function submitGuess(proposal) {
   selected = 0;
   render();
   $('feedback').classList.remove('error');
-  const { wellPlaced, misplaced } = state.lastResult;
-  $('feedback').textContent = state.status === 'won' ? 'Victoire ! Vous avez trouvé les quatre couleurs dans le bon ordre.' : state.status === 'lost' ? 'Partie perdue : les dix essais sont utilisés. Lancez une nouvelle partie pour retenter votre chance.' : `${wellPlaced} bien placée${wellPlaced > 1 ? 's' : ''}, ${misplaced} mal placée${misplaced > 1 ? 's' : ''}. À vous de continuer !`;
+  $('feedback').textContent = state.status === 'won' ? 'Victoire ! Vous avez trouvé les quatre couleurs dans le bon ordre.' : state.status === 'lost' ? 'Partie perdue : les dix essais sont utilisés. Lancez une nouvelle partie pour retenter votre chance.' : `${formatScore(state.lastResult)}. À vous de continuer !`;
   return state;
 }
 
