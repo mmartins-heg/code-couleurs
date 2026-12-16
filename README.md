@@ -9,7 +9,7 @@ Code Couleurs est un jeu de déduction en français, utilisable sur ordinateur e
 - Disponible : tests Node.js sans dépendances et page de vérification de l’intégration dans le navigateur.
 - Dépôt public : [mmartins-heg/code-couleurs](https://github.com/mmartins-heg/code-couleurs). `test` conserve la première version ; `jalon-1` identifie la version API 0.2 vérifiée. Ces tags remplacent respectivement les anciens noms `jalon-1` et `jalon-2`.
 - Limites connues : partie en mémoire, réinitialisée en quittant ou actualisant la page ; aucun compte ni sauvegarde. Le jeu s’exécute dans le navigateur et ne prétend pas résister à une inspection technique.
-- Disponible : [jeu publié sur GitHub Pages](https://mmartins-heg.github.io/code-couleurs/), vérifié le 19 novembre 2026. Pas de test sur téléphone physique, Safari, Firefox ou lecteur d’écran ; aucun audit complet d’accessibilité.
+- Disponible : [jeu publié sur GitHub Pages](https://mmartins-heg.github.io/code-couleurs/). La section Jalon 2 présente les vérifications récentes, dont un essai sur smartphone.
 
 ## Commencer
 
@@ -123,6 +123,10 @@ Le **2 décembre 2026**, Codex a rejoué le même essai en mode normal sur les d
 | Après · `1ea80b5`, servi par GitHub Pages | 325 px | 705 px | Les commandes, les dix lignes et la légende étaient visibles ensemble. La légende se terminait à 799 px et la page tenait dans les 812 px de l’écran. |
 
 Dans les deux versions, la proposition a été enregistrée à la première ligne et le compteur affichait neuf essais restants. [Jeu publié](https://mmartins-heg.github.io/code-couleurs/) · [Déploiement du commit `1ea80b5`](https://github.com/mmartins-heg/code-couleurs/actions/runs/46856283802)
+
+### Essai sur smartphone
+
+J’ai joué en mode normal sur mon smartphone avec la version publiée sur GitHub Pages. J’ai terminé une partie pour vérifier que les quatre couleurs du code secret s’affichent à la fin. **Résultat observé.** Le code secret s’est bien affiché. Le modèle du smartphone et le navigateur restent à préciser.
 
 ### Scénario avec doublons sur GitHub Pages
 
