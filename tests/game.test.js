@@ -148,6 +148,52 @@ test('nouveau tirage après un secret imposé', () => {
   assert.equal(game.submitGuess(Array(4).fill('violet')).status, 'won');
 });
 
+test('le code de fin de partie est accessible au rendu après victoire ou défaite', () => {
+  const game = createGame();
+  const secret = ['rouge', 'bleu', 'rouge', 'vert'];
+  assert.equal(game.getFinishedCode(), null);
+  game.startGame({ secret });
+  for (let i = 0; i < 9; i++) game.submitGuess(blue);
+  assert.equal(game.getFinishedCode(), null);
+
+  const lost = game.submitGuess(blue);
+  assert.equal(lost.status, 'lost');
+  const revealed = game.getFinishedCode();
+  assert.deepEqual(revealed, secret);
+  revealed[0] = 'violet';
+  assert.deepEqual(game.getFinishedCode(), secret);
+  assert.ok(!('secret' in lost) && !('solution' in lost));
+
+  game.startGame({ secret: red });
+  assert.equal(game.getFinishedCode(), null);
+  assert.equal(game.submitGuess(red).status, 'won');
+  assert.deepEqual(game.getFinishedCode(), red);
+});
+
+test('seules les positions validées servent au score et à l’historique', () => {
+  const game = createGame();
+  const secret = [...red];
+  const guess = [...red];
+  for (const code of [secret, guess]) {
+    code[Symbol.iterator] = function* () { yield 'bleu'; };
+  }
+  game.startGame({ secret });
+
+  const invalid = ['rose', ...red.slice(1)];
+  invalid.some = () => false;
+  assert.throws(() => scoreGuess(red, invalid), { code: 'invalid-color' });
+  const refused = game.submitGuess(invalid);
+  assert.equal(refused.lastError.code, 'invalid-color');
+  assert.equal(refused.attempts, 0);
+  assert.throws(() => game.startGame({ secret: invalid }), { code: 'invalid-color' });
+  assert.deepEqual(game.getState(), refused);
+
+  const won = game.submitGuess(guess);
+  assert.equal(won.status, 'won');
+  assert.deepEqual(won.lastGuess, red);
+  assert.deepEqual(won.history, [{ guess: red, result: { wellPlaced: 4, misplaced: 0 } }]);
+});
+
 test('1 679 616 couples : indices comparés à un comptage indépendant des fréquences', () => {
   const codes = [];
   for (const a of PALETTE) for (const b of PALETTE) for (const c of PALETTE) for (const d of PALETTE) codes.push([a,b,c,d]);

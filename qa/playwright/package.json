@@ -1,0 +1,10 @@
+{
+  "name": "code-couleurs-parcours-interface",
+  "private": true,
+  "scripts": {
+    "test": "node atelier-8.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

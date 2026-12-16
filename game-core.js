@@ -15,19 +15,32 @@
   };
   const refusal = code => ({ code, message: messages[code] });
 
-  function validate(code) {
+  function validate(code, copy) {
     if (!Array.isArray(code)) return 'invalid-type';
-    for (let i = 0; i < code.length; i++) {
-      if (!Object.hasOwn(code, i) || typeof code[i] !== 'string') return 'invalid-type';
+    const length = code.length;
+    let invalidColor = false;
+    for (let i = 0; i < length; i++) {
+      if (!Object.hasOwn(code, i)) return 'invalid-type';
+      const color = code[i];
+      if (typeof color !== 'string') return 'invalid-type';
+      if (length === CODE_LENGTH) {
+        if (!PALETTE.includes(color)) invalidColor = true;
+        copy.push(color);
+      }
     }
-    if (code.length !== CODE_LENGTH) return 'invalid-length';
-    if (code.some(color => !PALETTE.includes(color))) return 'invalid-color';
-    return null;
+    if (length !== CODE_LENGTH) return 'invalid-length';
+    return invalidColor ? 'invalid-color' : null;
   }
 
   function scoreGuess(secret, guess) {
-    const error = validate(secret) || validate(guess);
+    const checkedSecret = [];
+    const checkedGuess = [];
+    const error = validate(secret, checkedSecret) || validate(guess, checkedGuess);
     if (error) throw Object.assign(new TypeError(messages[error]), { code: error });
+    return scoreValidGuess(checkedSecret, checkedGuess);
+  }
+
+  function scoreValidGuess(secret, guess) {
     let wellPlaced = 0;
     const remainingSecret = [];
     const remainingGuess = [];
@@ -75,6 +88,10 @@
       };
     }
 
+    function getFinishedCode() {
+      return status === 'won' || status === 'lost' ? [...secret] : null;
+    }
+
     function startGame(options = {}) {
       // Accepte les objets ordinaires provenant d'un autre contexte de navigateur.
       const proto = options && typeof options === 'object' ? Object.getPrototypeOf(options) : undefined;
@@ -84,14 +101,16 @@
         throw Object.assign(new Error(messages['invalid-options']), { code: 'invalid-options' });
       }
       const imposed = Object.hasOwn(options, 'secret');
-      const error = imposed ? validate(options.secret) : null;
-      if (error) throw Object.assign(new Error(messages[error]), { code: error });
       // Construire le prochain secret avant de toucher à la partie précédente.
-      const nextSecret = imposed ? [...options.secret] : Array.from({ length: CODE_LENGTH }, () => {
+      const nextSecret = imposed ? [] : Array.from({ length: CODE_LENGTH }, () => {
         const value = random();
         if (!(value >= 0 && value < 1)) throw new RangeError('Tirage aléatoire invalide.');
         return PALETTE[Math.floor(value * PALETTE.length)];
       });
+      if (imposed) {
+        const error = validate(options.secret, nextSecret);
+        if (error) throw Object.assign(new Error(messages[error]), { code: error });
+      }
       secret = nextSecret;
       history = [];
       status = 'playing';
@@ -100,21 +119,22 @@
     }
 
     function submitGuess(guess) {
+      const checkedGuess = [];
       const error = status === 'not-started' ? 'game-not-started' :
-        status !== 'playing' ? 'game-finished' : validate(guess);
+        status !== 'playing' ? 'game-finished' : validate(guess, checkedGuess);
       if (error) {
         lastError = refusal(error);
         return getState();
       }
-      const result = scoreGuess(secret, guess);
-      history.push({ guess: [...guess], result });
+      const result = scoreValidGuess(secret, checkedGuess);
+      history.push({ guess: checkedGuess, result });
       lastError = null;
       if (result.wellPlaced === CODE_LENGTH) status = 'won';
       else if (history.length === MAX_ATTEMPTS) status = 'lost';
       return getState();
     }
 
-    return Object.freeze({ getConfig, getState, startGame, submitGuess });
+    return Object.freeze({ getConfig, getState, startGame, submitGuess, getFinishedCode });
   }
 
   globalThis.CodeCouleurs = Object.freeze({ PALETTE, CODE_LENGTH, MAX_ATTEMPTS, scoreGuess, createGame });

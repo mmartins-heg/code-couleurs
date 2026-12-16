@@ -103,9 +103,12 @@
   .board h2 { font-size: 17px; }
   .badge { padding: 3px 7px; }
   .secret-area { margin: 4px 0 6px; padding: 3px; }
+  .secret-area.revealed { display: flex; align-items: center; justify-content: center; gap: 8px; }
   .secret-pegs { gap: 10px; }
   .hidden-peg { width: 22px; height: 22px; font-size: 15px; }
+  .secret-pegs .peg { width: 22px; height: 22px; }
   .secret-area p { display: none; }
+  .secret-area.revealed p { display: block; margin: 0; }
   .board-labels { padding: 0 2px 4px; }
   .history { gap: 2px; }
   .history-row {

@@ -1,6 +1,7 @@
 (() => {
 'use strict';
-const { createGame, PALETTE, MAX_ATTEMPTS } = globalThis.CodeCouleurs;
+const { createGame, PALETTE, CODE_LENGTH, MAX_ATTEMPTS } = globalThis.CodeCouleurs;
+const testMode = new URLSearchParams(location.search).get('test') === '1';
 
 const symbols = { rouge: '●', bleu: '◆', vert: '▲', jaune: '✦', orange: '■', violet: '✚' };
 const labels = { rouge: 'Rouge', bleu: 'Bleu', vert: 'Vert', jaune: 'Jaune', orange: 'Orange', violet: 'Violet' };
@@ -63,6 +64,32 @@ function formatScore({ wellPlaced, misplaced }) {
   return `${wellPlaced} bien placée${wellPlaced > 1 ? 's' : ''}, ${misplaced} mal placée${misplaced > 1 ? 's' : ''}`;
 }
 
+function renderSecret(state) {
+  const code = testMode ? null : game.getFinishedCode();
+  const secret = $('secret');
+  secret.parentElement.classList.toggle('revealed', Boolean(code));
+  if (code) {
+    secret.replaceChildren(...code.map(color => {
+      const element = peg(color);
+      element.setAttribute('aria-hidden', 'true');
+      return element;
+    }));
+    secret.setAttribute('aria-label', `Code secret : ${code.map(color => labels[color]).join(', ')}`);
+    $('secret-caption').textContent = 'Code secret révélé.';
+    return;
+  }
+
+  secret.replaceChildren(...Array.from({ length: CODE_LENGTH }, () => {
+    const hidden = document.createElement('span');
+    hidden.className = 'hidden-peg';
+    hidden.textContent = '?';
+    hidden.setAttribute('aria-hidden', 'true');
+    return hidden;
+  }));
+  secret.setAttribute('aria-label', 'Code secret : quatre couleurs cachées');
+  $('secret-caption').textContent = state.status === 'won' ? 'Votre proposition gagnante a percé le code !' : 'Le code reste bien gardé.';
+}
+
 function render() {
   const state = game.getState();
   const ended = state.status === 'won' || state.status === 'lost';
@@ -99,20 +126,12 @@ function render() {
     row.append(number, pegs, score);
     return row;
   }));
-  $('secret').replaceChildren(...Array.from({ length: 4 }, (_, index) => {
-    const hidden = document.createElement('span');
-    hidden.className = 'hidden-peg';
-    hidden.textContent = '?';
-    hidden.setAttribute('aria-hidden', 'true');
-    return hidden;
-  }));
-  $('secret').setAttribute('aria-label', 'Code secret : quatre couleurs cachées');
+  renderSecret(state);
   $('turn-label').textContent = state.status === 'not-started' ? 'PARTIE NON DÉMARRÉE' : ended ? 'PARTIE TERMINÉE' : `ESSAI ${String(state.attempts + 1).padStart(2, '0')} / 10`;
   $('attempts-left').textContent = `${attemptsLeft} essai${attemptsLeft > 1 ? 's' : ''} restant${attemptsLeft > 1 ? 's' : ''}`;
   $('status-badge').textContent = state.status === 'not-started' ? 'À démarrer' : state.status === 'won' ? 'Code découvert !' : state.status === 'lost' ? 'Partie terminée' : 'À vous de jouer';
   $('status-badge').classList.toggle('won', state.status === 'won');
   $('guess-title').textContent = state.status === 'won' ? 'Bien joué !' : state.status === 'lost' ? 'On retente ?' : 'Votre intuition ?';
-  $('secret-caption').textContent = state.status === 'won' ? 'Votre proposition gagnante a percé le code !' : 'Le code reste bien gardé.';
   $('submit').disabled = inactive;
   for (const button of $('palette').children) button.disabled = inactive;
   $('board-summary').textContent = state.status === 'won' ? `Code découvert en ${state.history.length} essai${state.history.length > 1 ? 's' : ''}.` : state.status === 'lost' ? 'Dix essais joués. Une nouvelle énigme vous attend.' : 'Chaque indice vous rapproche de la solution.';
@@ -158,7 +177,7 @@ $('new-game').addEventListener('click', async () => {
 });
 $('rules-open').addEventListener('click', () => $('rules').showModal());
 $('rules-close').addEventListener('click', () => $('rules').close());
-if (new URLSearchParams(location.search).get('test') === '1') {
+if (testMode) {
   render();
   $('feedback').textContent = 'Partie non démarrée. Lancez une nouvelle partie pour jouer.';
   window.codeSecretTest = Object.freeze({

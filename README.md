@@ -8,7 +8,7 @@ Code Couleurs est un jeu de déduction en français, utilisable sur ordinateur e
 - Disponible : API commune de test **0.2**, utilisant exactement la même partie et le même moteur que l’interface, accessible uniquement avec `?test=1`.
 - Disponible : tests Node.js sans dépendances et page de vérification de l’intégration dans le navigateur.
 - Dépôt public : [mmartins-heg/code-couleurs](https://github.com/mmartins-heg/code-couleurs). `test` conserve la première version ; `jalon-1` identifie la version API 0.2 vérifiée. Ces tags remplacent respectivement les anciens noms `jalon-1` et `jalon-2`.
-- Limites connues : partie en mémoire, réinitialisée en quittant ou actualisant la page ; aucun compte ni sauvegarde. Le secret n’est jamais révélé séparément, même en fin de partie. Le jeu s’exécute dans le navigateur et ne prétend pas résister à une inspection technique.
+- Limites connues : partie en mémoire, réinitialisée en quittant ou actualisant la page ; aucun compte ni sauvegarde. Le jeu s’exécute dans le navigateur et ne prétend pas résister à une inspection technique.
 - Disponible : [jeu publié sur GitHub Pages](https://mmartins-heg.github.io/code-couleurs/), vérifié le 19 novembre 2026. Pas de test sur téléphone physique, Safari, Firefox ou lecteur d’écran ; aucun audit complet d’accessibilité.
 
 ## Commencer
@@ -19,9 +19,9 @@ Adresses GitHub Pages :
 - [Ouvrir le mode test](https://mmartins-heg.github.io/code-couleurs/?test=1).
 - [Vérifier l’intégration de l’API](https://mmartins-heg.github.io/code-couleurs/docs/verification.html).
 
-En mode normal, une partie aléatoire démarre immédiatement. Sélectionner une position, choisir une couleur puis valider après avoir rempli les quatre positions. Les couleurs peuvent se répéter ; les propositions restent modifiables avant validation.
+En mode normal, une partie aléatoire démarre immédiatement. Sélectionner une position, choisir une couleur puis valider après avoir rempli les quatre positions. Les couleurs peuvent se répéter et les propositions restent modifiables avant validation. La combinaison reste cachée pendant la partie. Après une victoire ou une défaite, le jeu affiche le résultat et les quatre couleurs du code secret dans l’ordre. **Nouvelle partie** lance un nouveau tirage et masque le nouveau code.
 
-En mode test, l’état initial est `not-started` : appeler `startGame()` ou cliquer sur **Nouvelle partie** avant de jouer.
+En mode test (`?test=1`), appeler `startGame()` ou cliquer sur **Nouvelle partie** pour quitter l’état initial `not-started`. L’emplacement du code reste masqué, même en fin de partie. En cas de victoire, la proposition gagnante figure dans l’historique.
 
 Pour jouer localement sans installation, télécharger et extraire tout le projet, puis ouvrir `index.html` en conservant les fichiers voisins. JavaScript doit être activé. Une page de fichier sur `github.com` affiche le code source, pas le jeu.
 
@@ -109,6 +109,27 @@ Contrôles manuels utiles : modifier une position avant validation ; jouer au cl
 
 Les résultats historiques du 17 novembre concernaient la première version, désormais repérée par `test`, et ne constituent pas la vérification de l’API 0.2. [La capture initiale](docs/apercu-ordinateur.jpg) illustre uniquement la présentation de cette première version.
 
+## Jalon 2
+
+### Interface mobile avant et après
+
+J’ai demandé une interface mobile qui permette de voir les commandes et l’historique sans défiler entre les deux. Codex a proposé de réduire les espacements et de placer **Valider la proposition** et **Nouvelle partie** côte à côte. J’ai retenu cette disposition pour garder les commandes et les indices du dernier coup visibles ensemble, puis j’ai validé sa publication.
+
+Le **2 décembre 2026**, Codex a rejoué le même essai en mode normal sur les deux versions, dans son navigateur intégré réglé à **375 × 812 px**. Depuis une partie neuve, Codex a validé la proposition `rouge, bleu, vert, jaune`, vérifié la première ligne de l’historique et le compteur, puis mesuré les positions depuis le haut de la page.
+
+| Version testée | Bas des commandes | Bas des dix lignes d’historique | Résultat observé |
+| --- | ---: | ---: | --- |
+| Avant · `97137a0`, extrait de Git et servi en local | 870 px | 1 606 px | Il fallait défiler pour atteindre le bas des commandes et voir l’historique complet. |
+| Après · `1ea80b5`, servi par GitHub Pages | 325 px | 705 px | Les commandes, les dix lignes et la légende étaient visibles ensemble. La légende se terminait à 799 px et la page tenait dans les 812 px de l’écran. |
+
+Dans les deux versions, la proposition a été enregistrée à la première ligne et le compteur affichait neuf essais restants. [Jeu publié](https://mmartins-heg.github.io/code-couleurs/) · [Déploiement du commit `1ea80b5`](https://github.com/mmartins-heg/code-couleurs/actions/runs/46856283802)
+
+### Scénario avec doublons sur GitHub Pages
+
+Le **2 décembre 2026**, Codex a relancé le contrôle **T09** sur le commit publié `1ea80b5`. Le contrôle fixe le secret à `rouge, rouge, bleu, vert`, puis envoie la proposition `rouge, bleu, rouge, rouge` via l’API 0.2 en mode test.
+
+**Résultat obtenu.** L’API a renvoyé **1 bien placée et 2 mal placées**, avec **1 essai consommé**. L’écran affichait **9 essais restants** et une seule ligne remplie dans l’historique, avec la proposition et les mêmes indices. T09 fait partie des **21 contrôles réussis, sans échec**, sur la page du projet. [Page de vérification publiée](https://mmartins-heg.github.io/code-couleurs/docs/verification.html)
+
 ## Se repérer
 
 | Fichier ou dossier | Rôle |
@@ -125,11 +146,11 @@ Les résultats historiques du 17 novembre concernaient la première version, dé
 | `.github/workflows/checks.yml` | Exécution des tests Node.js sur GitHub. |
 | `AGENTS.md` | Consignes de travail. |
 
-Sources de référence : les sept règles fournies pour le projet (`code-couleurs-1.0`) et le document pédagogique **API commune de test — Code secret en couleurs, contrat 0.2, édition Google 1.5, mise à jour du 28/10/2026**. Le contrat 0.2 précise l’interface attendue et interdit une révélation séparée du secret, y compris après la fin. Le document pédagogique n’est pas redistribué dans ce dépôt.
+Les sources de référence sont les sept règles fournies pour le projet (`code-couleurs-1.0`) et le document pédagogique **API commune de test — Code secret en couleurs, contrat 0.2, édition Google 1.5, mise à jour du 28/10/2026**. Le document pédagogique n’est pas redistribué dans ce dépôt.
 
 Les règles communes restent : quatre couleurs parmi les six identifiants exacts, répétitions possibles, secret fixe, dix essais maximum, contrôle des occurrences restantes après les bien placées, victoire prioritaire au dixième essai, historique conservé jusqu’au redémarrage et refus sans consommation d’essai. Un nouveau tirage peut donner le même code par hasard.
 
-Décisions : site statique sans dépendances ni stockage, mode normal démarré automatiquement, mode test initialement arrêté, aucune révélation séparée de la solution.
+Le projet utilise un site statique sans dépendances ni stockage de la partie.
 
 ## Aide et reprise
 
